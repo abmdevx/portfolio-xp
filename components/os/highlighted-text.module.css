@@ -1,0 +1,12 @@
+.mark {
+  padding: 0 0.15em;
+  border-radius: 2px;
+  background: #fff3a3;
+  color: #1a1a1a;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+:global(.dark) .mark {
+  background: #5b4f12;
+  color: #fff3c4;
+}

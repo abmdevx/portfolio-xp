@@ -1,0 +1,142 @@
+.skills { --w: 62rem; --h: 36rem; }
+.explorer { height: 100%; min-height: 0; }
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--win-line);
+  background: var(--win-face);
+  font-size: 0.8125rem;
+}
+.nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.4rem;
+  color: var(--muted-foreground);
+}
+.nav svg { width: 1rem; height: 1rem; }
+.address {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.4rem;
+}
+.path {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid #7f9db9;
+  background: var(--win-field);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.split {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 48rem) {
+  .split { grid-template-columns: 14.5rem minmax(0, 1fr); }
+}
+.pane {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--win-pane);
+  color: var(--win-pane-text);
+}
+.box {
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.72);
+  color: #0a246a;
+}
+:global(.dark) .box { background: rgb(14 22 54 / 0.55); color: #fff; }
+.boxHead {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  background: linear-gradient(90deg, #fff 0%, #c6d3f7 100%);
+  color: #0a246a;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+:global(.dark) .boxHead { background: linear-gradient(90deg, #3d5aa3, #2a3f78); color: #fff; }
+.box > :global([role="tablist"]) { padding: 0.4rem; }
+.count { opacity: 0.65; font-weight: 400; }
+.details {
+  display: grid;
+  gap: 0.25rem;
+  min-height: 4.4rem;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.files {
+  min-height: 0;
+  padding: 0.9rem;
+  overflow: auto;
+  background: var(--win-field);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.8rem, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.5rem 0.25rem;
+  border: 1px solid transparent;
+  background: none;
+  color: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  text-align: center;
+  outline: none;
+}
+.file:hover { border-color: #b6c9ee; background: rgb(49 106 197 / 0.12); }
+.file:focus-visible { outline: 1px dotted currentColor; }
+.file.on { border-color: #316ac5; background: #316ac5; color: #fff; }
+.fileIcon { width: 2.6rem; height: 2.6rem; }
+
+.status {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 0.22rem 0.6rem;
+  border-top: 1px solid var(--win-line);
+  background: var(--win-status);
+  font-size: 0.75rem;
+}
+
+/* belt and braces: icon size must not depend on a utility class */
+.pane :global([role="tab"]) svg { width: 1.5rem; height: 1.5rem; flex: none; }
+
+/* phones: groups become a 2×2 grid above the files, and the fake toolbar is trimmed */
+@media (max-width: 47.99rem) {
+  .nav, .address b { display: none; }
+  .address { margin-left: 0; }
+  .pane { padding: 0.6rem; gap: 0.6rem; }
+  .pane :global([role="tablist"]) { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem; }
+  .pane :global([role="tab"]) { padding: 0.5rem; }
+  .details { min-height: 0; }
+  .files { padding: 0.75rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); }
+  .fileIcon { width: 2.4rem; height: 2.4rem; }
+}

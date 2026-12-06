@@ -1,0 +1,251 @@
+/* =====================================================================
+   STATIC (no JS / reduced motion): an ordinary welcome screen.
+   ===================================================================== */
+.hero {
+  position: relative;
+  z-index: 2;
+}
+.welcome {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  color: #fff;
+  background: radial-gradient(120% 90% at 30% 40%, var(--welcome-mid), var(--welcome-edge) 70%);
+}
+.topBar {
+  flex: none;
+  height: 3.2rem;
+  background: var(--welcome-top);
+  border-bottom: 2px solid rgb(255 255 255 / 0.22);
+}
+.copy {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: start;
+  gap: 1rem;
+  width: min(100% - 2.5rem, 40rem);
+  margin: 0 auto;
+  padding-block: 2rem;
+}
+.plate {
+  display: block;
+  position: relative;
+  width: min(60vw, 18rem);
+  aspect-ratio: 1;
+  margin: 2rem auto 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 6px solid #fff;
+  box-shadow: 0 0 0 3px #1b53c9;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #d4e5ff 100%);
+}
+.portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+}
+.ring,
+.cue {
+  display: none;
+}
+
+.avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid rgb(255 255 255 / 0.5);
+  border-radius: 999px;
+  background: rgb(0 20 90 / 0.35);
+  color: #fff;
+}
+.dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #5be37a;
+  box-shadow: 0 0 0 0 rgb(91 227 122 / 0.7);
+  animation: pulse 1.8s infinite;
+}
+@keyframes pulse {
+  70% { box-shadow: 0 0 0 0.6rem rgb(91 227 122 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(91 227 122 / 0); }
+}
+.name {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.2rem + 5vw, 5rem);
+  text-shadow: 2px 3px 0 rgb(0 20 100 / 0.5);
+  text-wrap: balance;
+}
+.role {
+  margin: 0;
+  font-size: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  color: #ffd78a;
+  text-shadow: 1px 2px 0 rgb(0 20 100 / 0.5);
+}
+.tagline {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  color: #e9f0ff;
+  text-wrap: pretty;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.socials {
+  display: inline-flex;
+  gap: 0.1rem;
+  margin-left: 0.4rem;
+}
+.social {
+  color: #fff;
+}
+.social:hover {
+  background: rgb(255 255 255 / 0.18);
+  color: #fff;
+}
+
+.bottomBar {
+  flex: none;
+  padding: 0.7rem 1.25rem;
+  background: var(--welcome-top);
+  border-top: 2px solid #f5a623;
+  font-size: 0.8125rem;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 0 auto;
+  max-width: 76rem;
+}
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #9db8f5;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.facts dt svg { width: 0.8rem; height: 0.8rem; }
+.facts dd { margin: 0; color: #fff; }
+
+/* =====================================================================
+   ANIMATED (flow + pin): fixed layers, driven by --i1 / --i2 from the scroll controller.
+   --r is the radius of the circular opening, shared by the mask, the ring and the plate.
+   ===================================================================== */
+:global(html.anim) .hero {
+  position: static;
+  --r: calc(4vmin + (var(--plate) - 4vmin) * var(--i1) + 150vmax * var(--i2));
+}
+:global(html.anim) .plate {
+  position: fixed;
+  z-index: 21;
+  left: var(--ax);
+  top: var(--ay);
+  width: calc(var(--plate) * 2);
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+  overflow: visible;
+  transform: translate(-50%, -50%) scale(calc(1.25 - 0.25 * var(--i1)));
+  opacity: calc(1 - var(--i2));
+  pointer-events: none;
+}
+:global(html.anim) .portrait {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #ffffff 0%, #d4e5ff 100%);
+}
+:global(html.anim) .welcome {
+  position: fixed;
+  inset: 0 0 var(--taskbar-h) 0; /* the welcome screen ends exactly where the taskbar begins */
+  z-index: 22;
+  pointer-events: auto; /* the pinned stage is pointer-events:none, and that is inherited */
+  min-height: 0;
+  -webkit-mask-image: radial-gradient(circle at var(--ax) var(--ay), transparent 0, transparent var(--r), #000 calc(var(--r) + 1px));
+  mask-image: radial-gradient(circle at var(--ax) var(--ay), transparent 0, transparent var(--r), #000 calc(var(--r) + 1px));
+}
+:global(html.anim) .topBar { height: 6dvh; min-height: 2rem; max-height: 3.2rem; }
+:global(html.anim) .copy {
+  width: auto;
+  max-width: min(36rem, 50vw);
+  margin: 0;
+  margin-left: clamp(1.5rem, 6vw, 6rem);
+  padding-block: 1rem;
+}
+:global(html.anim) .ring {
+  display: block;
+  position: fixed;
+  z-index: 23;
+  left: var(--ax);
+  top: var(--ay);
+  width: calc(var(--r) * 2);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 5px solid rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 3px #1b53c9, 0 0 0 7px rgb(255 255 255 / 0.25), 0 0 46px 6px rgb(120 190 255 / 0.85), inset 0 0 40px rgb(120 190 255 / 0.55);
+  opacity: calc(1 - var(--i2) * 1.4);
+  pointer-events: none;
+}
+:global(html.anim) .cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  color: #ffd78a;
+  font-weight: 700;
+}
+:global(html.anim) .cue svg { animation: bob 1.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(4px); } }
+:global(html.anim) .bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+:global(html.anim) .facts { margin: 0; flex: 1; max-width: 56rem; }
+
+/* once the porthole has swallowed the screen the welcome layers step aside */
+:global(html[data-hero="done"]) .welcome,
+:global(html[data-hero="done"]) .plate,
+:global(html[data-hero="done"]) .ring {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* the name scales with the screen's HEIGHT too, so short laptop windows never clip it */
+:global(html.anim) .name { font-size: clamp(2rem, min(1.2rem + 5vw, 10.5dvh), 5rem); }
+@media (max-height: 40rem) {
+  :global(html.anim) .copy { gap: 0.5rem; padding-block: 0.5rem; }
+  :global(html.anim) .tagline { font-size: 0.9375rem; line-height: 1.45; }
+  :global(html.anim) .role { font-size: clamp(1.1rem, 4.5dvh, 1.6rem); }
+  :global(html.anim) .bottomBar { padding-block: 0.45rem; }
+}
+
+@media (max-width: 47.99rem) {
+  :global(html.anim) .copy {
+    max-width: none;
+    margin: auto 1.25rem 0;
+    padding-bottom: 1rem;
+    gap: 0.6rem;
+  }
+  :global(html.anim) .name { font-size: clamp(2rem, 9vw, 2.6rem); }
+  :global(html.anim) .tagline { font-size: 0.9375rem; }
+  :global(html.anim) .facts { display: none; }
+  :global(html.anim) .bottomBar { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot, .cue svg { animation: none; }
+}

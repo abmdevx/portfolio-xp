@@ -1,0 +1,346 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   WINDOWS XP "LUNA" — design tokens.
+   Light = the classic blue theme. Dark = the same OS after dark.
+   ========================================================================== */
+:root {
+  --radius: 0.25rem;
+  --taskbar-h: 2.5rem;
+
+  /* shadcn semantic tokens, mapped to XP "ButtonFace" greys */
+  --background: #ece9d8;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffe1;
+  --popover-foreground: #000000;
+  --primary: #0a3fc2;
+  --primary-foreground: #ffffff;
+  --secondary: #e3dfcc;
+  --secondary-foreground: #111827;
+  --muted: #e3dfcc;
+  --muted-foreground: #4f4c44;
+  --accent: #c6dcfb;
+  --accent-foreground: #0a246a;
+  --destructive: #c8321a;
+  --border: #aca899;
+  --input: #7f9db9;
+  --ring: #316ac5;
+
+  /* window chrome */
+  --win-title: linear-gradient(180deg, #0997ff 0%, #0053ee 8%, #0050ee 40%, #0066ff 88%, #0066ff 93%, #005bff 95%, #003dd7 96%, #003dd7 100%);
+  --win-title-off: linear-gradient(180deg, #7697e7 0%, #7e9ee3 8%, #7592df 40%, #7e9ee3 88%, #7e9ee3 100%);
+  --win-frame: #0831d9;
+  --win-face: #ece9d8;
+  --win-text: #111827;
+  --win-field: #ffffff;
+  --win-line: #aca899;
+  --win-pane: linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%);
+  --win-pane-text: #ffffff;
+  --win-status: #ece9d8;
+
+  /* buttons */
+  --btn-bg: linear-gradient(180deg, #ffffff 0%, #ecebe5 86%, #d8d0c4 100%);
+  --btn-border: #003c74;
+  --btn-text: #111827;
+
+  /* taskbar */
+  --task-bg: linear-gradient(180deg, #3168d5 0%, #4993e6 6%, #2157d7 12%, #245edb 80%, #1941a5 100%);
+  --task-tray: linear-gradient(180deg, #0c59b9 0%, #139ee9 8%, #18b5f2 14%, #139ee9 30%, #1290e8 80%, #0b61c8 100%);
+  --start-bg: linear-gradient(180deg, #5ec55e 0%, #3c9b3c 14%, #2f8a2f 60%, #3d9d3d 90%, #266f26 100%);
+
+  /* wallpaper */
+  --sky-top: #1c5fd0;
+  --sky-mid: #5aa0ec;
+  --sky-low: #bfe0fb;
+  --hill-back: #5fae3b;
+  --hill-front: #2f8a1f;
+  --hill-shade: #1f6a14;
+  --cloud: #ffffff;
+
+  /* welcome screen */
+  --welcome-top: #00309c;
+  --welcome-mid: #5a7edc;
+  --welcome-edge: #3a5fcd;
+
+  /* file-icon tones */
+  --tone-blue: #2f6fe0;
+  --tone-orange: #f0801a;
+  --tone-green: #2f9e44;
+  --tone-purple: #7b4fd6;
+
+  /* hero porthole geometry (shared by plate, mask and ring) */
+  --plate: min(28vmin, 40vw);
+  --ax: 70vw;
+  --ay: 46dvh;
+  --i1: 0;
+  --i2: 0;
+}
+
+.dark {
+  --background: #1f2433;
+  --foreground: #e8ebf5;
+  --card: #272d3f;
+  --card-foreground: #e8ebf5;
+  --popover: #3a3a22;
+  --popover-foreground: #fdfbd2;
+  --primary: #6ea0ff;
+  --primary-foreground: #08122e;
+  --secondary: #2d3449;
+  --secondary-foreground: #e8ebf5;
+  --muted: #2d3449;
+  --muted-foreground: #aab2c8;
+  --accent: #2b3d70;
+  --accent-foreground: #e8ebf5;
+  --destructive: #ff7a63;
+  --border: #4a5270;
+  --input: #5a6a95;
+  --ring: #8aaeff;
+
+  --win-title: linear-gradient(180deg, #2f5fc8 0%, #17409f 8%, #123889 40%, #1a4aad 88%, #1a4aad 93%, #153f96 95%, #0d2a6e 96%, #0d2a6e 100%);
+  --win-title-off: linear-gradient(180deg, #46506d 0%, #3d4663 100%);
+  --win-frame: #0d2a6e;
+  --win-face: #252b3d;
+  --win-text: #e8ebf5;
+  --win-field: #1a1f2e;
+  --win-line: #4a5270;
+  --win-pane: linear-gradient(180deg, #34508f 0%, #24396e 100%);
+  --win-pane-text: #ffffff;
+  --win-status: #252b3d;
+
+  --btn-bg: linear-gradient(180deg, #3a4260 0%, #2f3650 86%, #272d44 100%);
+  --btn-border: #0b1022;
+  --btn-text: #e8ebf5;
+
+  --task-bg: linear-gradient(180deg, #1c3f91 0%, #2b5fc4 6%, #17368a 12%, #163584 80%, #0e2461 100%);
+  --task-tray: linear-gradient(180deg, #0a3c82 0%, #0e6fb0 8%, #1087c8 14%, #0e6fb0 30%, #0d62a0 80%, #08407f 100%);
+  --start-bg: linear-gradient(180deg, #4aa84a 0%, #2f7d2f 14%, #236b23 60%, #2e822e 90%, #184d18 100%);
+
+  --sky-top: #040a1f;
+  --sky-mid: #0e1f55;
+  --sky-low: #2b4a97;
+  --hill-back: #1c5a2a;
+  --hill-front: #0f3d1c;
+  --hill-shade: #082a12;
+  --cloud: #8fa6df;
+
+  --welcome-top: #020a2a;
+  --welcome-mid: #1a2f78;
+  --welcome-edge: #0e1c52;
+
+  --tone-blue: #5b8dff;
+  --tone-orange: #ff9a3c;
+  --tone-green: #4cc468;
+  --tone-purple: #9d7bff;
+}
+
+@theme inline {
+  --font-sans: Tahoma, "Segoe UI", "Noto Sans", Verdana, system-ui, sans-serif;
+  --font-mono: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 6px);
+}
+
+/* ==========================================================================
+   TYPE — one clean Segoe-style family (Tahoma / Segoe UI, as XP and Windows ship).
+   Hierarchy from size, weight, tracking and leading only.
+   ========================================================================== */
+@utility t-display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+}
+@utility t-title {
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+@utility t-heading {
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+@utility t-body {
+  font-weight: 400;
+  line-height: 1.6;
+}
+@utility t-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background: var(--sky-top);
+  }
+  html:not(.pin) {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-transparent font-sans text-foreground antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: #316ac5;
+    color: #fff;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* the porthole sits lower and centred on phones */
+@media (max-width: 47.99rem) {
+  :root {
+    --ax: 50vw;
+    --ay: 26dvh;
+    --plate: min(24vmin, 32vw);
+  }
+}
+
+/* XP push buttons: used by <Button> */
+.xp-btn {
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 1px solid var(--btn-border);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35);
+  font-weight: 400;
+  transition: none;
+}
+.xp-btn:hover:not(:disabled) {
+  box-shadow: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+}
+.xp-btn:active:not(:disabled) {
+  box-shadow: inset 1px 1px 3px rgb(0 0 0 / 0.35);
+  background: linear-gradient(180deg, #cdcac3, #e3e3db 20%, #e5e5de 100%);
+  color: #000;
+}
+.xp-btn--primary {
+  font-weight: 700;
+  box-shadow: inset -1px 1px #cee7ff, inset 1px 2px #98b8ea, inset -2px 2px #bcd4f6, inset 1px -1px #89ade4;
+}
+.xp-btn--primary:hover:not(:disabled) {
+  box-shadow: inset -1px 1px #fff0cf, inset 1px 2px #fdd889, inset -2px 2px #fbc761, inset 2px -2px #e5a01a;
+}
+.xp-btn--green {
+  background: var(--start-bg);
+  color: #fff;
+  border-color: #1d5a1d;
+  font-weight: 700;
+  text-shadow: 1px 1px 1px rgb(0 0 0 / 0.5);
+}
+
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 200;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #000;
+  background: #ffffe1;
+  color: #000;
+  transform: translateY(-200%);
+}
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ==========================================================================
+   DISPLAY MODES (classes set on <html> by the inline script + controller)
+     (none)  no JS or reduced motion → a normal, stacked page
+     .flow   small screens → intro animation, then stacked windows reveal as you scroll
+     .pin    desktops → everything pinned to one screen and driven by scroll
+   ========================================================================== */
+.flow .reveal:not([data-in]) {
+  opacity: 0;
+  transform: translateY(22px) scale(0.97);
+}
+.flow .reveal {
+  transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ==========================================================================
+   VIEW TRANSITION — the circular theme reveal (see lib/theme-transition.ts).
+   The default cross-fade is switched off so it cannot fight the clip-path animation;
+   the NEW snapshot sits above the OLD one, so the incoming theme spreads in both directions.
+   ========================================================================== */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Floating layers (the GitHub graph's hover tooltip) are rendered into a portal on <body>.
+   The pinned desktop (<main>, z-index 2) and the taskbar (100) would otherwise paint over them,
+   hiding the tooltip behind the window. Lift them above both, but still below the cat. */
+[data-floating-ui-portal] {
+  position: relative;
+  z-index: 2000;
+}
+
+[role="tooltip"] {
+  z-index: 2000;
+}
+
+#oneko {
+  z-index: 2147483647 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,33 @@
+.wall {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--sky-top);
+}
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.skyTop { stop-color: var(--sky-top); }
+.skyMid { stop-color: var(--sky-mid); }
+.skyLow { stop-color: var(--sky-low); }
+.hillBack { stop-color: var(--hill-back); }
+.hillFront { stop-color: var(--hill-front); }
+.hillShade { stop-color: var(--hill-shade); }
+.grass { fill: var(--hill-front); opacity: 0.55; }
+.clouds ellipse { fill: var(--cloud); opacity: 0.85; }
+.stars { fill: #fff; opacity: 0; transition: opacity 0.4s; }
+:global(.dark) .stars { opacity: 0.9; }
+:global(.dark) .clouds ellipse { opacity: 0.18; }
+
+.c1 { animation: drift 90s linear infinite alternate; }
+.c2 { animation: drift 120s linear infinite alternate-reverse; }
+.c3 { animation: drift 150s linear infinite alternate; }
+@keyframes drift {
+  to { transform: translateX(120px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .c1, .c2, .c3 { animation: none; }
+}

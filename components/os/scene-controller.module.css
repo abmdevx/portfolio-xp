@@ -1,0 +1,12 @@
+/* Gives the page its scroll length. Heights are set from JS in px; these dvh values are the
+   same numbers computed ahead of time, so scroll restoration works before hydration. */
+.track {
+  pointer-events: none;
+  height: 0;
+}
+:global(html.pin) .track {
+  height: calc(var(--track-pin, 2100) * 1dvh);
+}
+:global(html.flow) .track {
+  height: calc(var(--track-flow, 380) * 1dvh);
+}

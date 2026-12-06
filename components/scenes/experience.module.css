@@ -1,0 +1,28 @@
+.experience { --w: 62rem; --h: 34rem; }
+.sheet {
+  min-height: 100%;
+  padding: 1.1rem;
+  background: var(--win-face);
+}
+.list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--win-field);
+  border: 1px solid var(--win-line);
+  box-shadow: 2px 3px 6px rgb(0 0 0 / 0.18);
+}
+@media (min-width: 52rem) {
+  .list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .job + .job { border-left: 1px solid var(--win-line); }
+}
+.job { display: grid; align-content: start; gap: 0.5rem; padding: 1.4rem 1.5rem; }
+@media (max-width: 51.99rem) { .job + .job { border-top: 1px solid var(--win-line); } }
+.when { margin: 0; color: var(--muted-foreground); }
+.company { margin: 0; font-size: 1.75rem; color: var(--primary); }
+.role { margin: 0; font-size: 1.0625rem; }
+.points { display: grid; gap: 0.5rem; margin: 0.5rem 0 0; padding-left: 1.1rem; line-height: 1.55; }
+.points li::marker { color: #f5a623; }
+.tech { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.6rem 0 0; padding: 0; list-style: none; }
