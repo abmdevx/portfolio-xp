@@ -209,8 +209,8 @@ export const projects: Project[] = [
     updated: "2026-11-22",
   },
   {
-    repo: "tuf-lms-automation-bot",
-    name: "TUF LMS Automation Bot",
+    repo: "notefall",
+    name: "Notefall",
     kind: "Desktop · automation",
     summary:
       "A desktop automation tool that logs into the university LMS, finds lectures by section and week and downloads them automatically, with duplicate-safe state tracking. Playwright drives Chromium inside an Electron shell.",
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     ],
     tech: ["Node.js", "Playwright", "Electron"],
     language: "JavaScript",
-    github: gh("tuf-lms-automation-bot"),
+    github: gh("notefall"),
     updated: "2026-08-04",
   },
   {
