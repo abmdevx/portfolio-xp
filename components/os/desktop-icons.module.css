@@ -1,34 +1,12 @@
-.icons { display: none; }
-:global(html.pin) .icons {
-  position: fixed;
-  z-index: 1;
-  top: 0.9rem;
-  left: 0.6rem;
-  display: grid;
-  gap: 0.35rem;
-  width: 6.4rem;
-}
-.icon {
-  display: grid;
-  justify-items: center;
-  gap: 0.2rem;
-  padding: 0.3rem 0.15rem;
-  border: 1px solid transparent;
-  background: none;
-  color: #fff;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-align: center;
-  text-shadow: 1px 1px 2px #000, 0 0 3px rgb(0 0 0 / 0.6);
-  text-decoration: none;
-  cursor: pointer;
-}
+.icons { position: absolute; z-index: 1; top: 0.9rem; left: 0.6rem; display: grid; gap: 0.3rem; width: 6.4rem; }
+.icon { display: grid; justify-items: center; gap: 0.2rem; padding: 0.3rem 0.15rem; border: 1px solid transparent; background: none; color: #fff; font-size: 0.75rem; line-height: 1.2; text-align: center; text-shadow: 1px 1px 2px #000, 0 0 3px rgb(0 0 0 / 0.6); outline: none; }
 .icon svg { width: 2.6rem; height: 2.6rem; filter: drop-shadow(1px 2px 2px rgb(0 0 0 / 0.45)); }
-.icon:hover { border-color: rgb(255 255 255 / 0.35); background: rgb(49 106 197 / 0.45); }
-
-/* on short screens the icon column is compacted so all six always fit above the taskbar */
-@media (max-height: 45rem) {
-  :global(html.pin) .icons { top: 0.4rem; gap: 0; }
-  .icon { padding: 0.15rem; font-size: 0.6875rem; gap: 0.05rem; }
-  .icon svg { width: 2.1rem; height: 2.1rem; }
+.icon:hover { border-color: rgb(255 255 255 / 0.3); background: rgb(49 106 197 / 0.35); }
+.on, .on:hover { border-color: rgb(255 255 255 / 0.5); background: rgb(49 106 197 / 0.7); }
+.icon:focus-visible { outline: 1px dotted #fff; }
+@media (max-height: 45rem) { .icons { top: 0.4rem; gap: 0; } .icon { padding: 0.15rem; font-size: 0.6875rem; gap: 0.05rem; } .icon svg { width: 2.1rem; height: 2.1rem; } }
+@media (max-width: 47.99rem) {
+  .icons { top: 0.8rem; left: 0.5rem; right: 0.5rem; width: auto; grid-template-columns: repeat(3, 1fr); gap: 0.5rem 0.2rem; }
+  .icon { font-size: 0.8125rem; padding: 0.5rem 0.2rem; }
+  .icon svg { width: 3.2rem; height: 3.2rem; }
 }

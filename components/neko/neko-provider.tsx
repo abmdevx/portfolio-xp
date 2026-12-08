@@ -2,6 +2,8 @@
 
 import * as React from "react";
 
+import { useScreen } from "@/lib/os-store";
+
 /**
  * Shared NekoCat state, plus the one thing the rest of the site needs from the cat: `summon()`.
  *
@@ -16,6 +18,8 @@ type NekoContextValue = {
   awake: boolean;
   /** False when reduced motion is requested (the cat is never loaded then). */
   available: boolean;
+  /** The cat only roams while the desktop is on screen. */
+  onDesktop: boolean;
   setAwake: (next: boolean) => void;
   summon: (target: SummonTarget, opts?: { force?: boolean }) => void;
 };
@@ -62,6 +66,7 @@ export function NekoProvider({ children }: { children: React.ReactNode }) {
     () => false
   );
   const awake = React.useSyncExternalStore(subscribeAwake, readAwake, () => true);
+  const onDesktop = useScreen() === "desktop";
   const lastRealMouse = React.useRef(0);
 
   React.useEffect(() => {
@@ -84,7 +89,7 @@ export function NekoProvider({ children }: { children: React.ReactNode }) {
 
   const summon = React.useCallback<NekoContextValue["summon"]>(
     (target, opts) => {
-      if (!awake || !available || !target) return;
+      if (!awake || !available || !onDesktop || !target) return;
       if (!opts?.force && Date.now() - lastRealMouse.current < MOUSE_GRACE_MS) return;
 
       let x: number;
@@ -101,12 +106,12 @@ export function NekoProvider({ children }: { children: React.ReactNode }) {
       y = Math.min(Math.max(y, 24), window.innerHeight - 24);
       document.dispatchEvent(new MouseEvent("mousemove", { clientX: x, clientY: y }));
     },
-    [awake, available]
+    [awake, available, onDesktop]
   );
 
   const value = React.useMemo(
-    () => ({ awake, available, setAwake, summon }),
-    [awake, available, setAwake, summon]
+    () => ({ awake, available, onDesktop, setAwake, summon }),
+    [awake, available, onDesktop, setAwake, summon]
   );
 
   return <NekoContext.Provider value={value}>{children}</NekoContext.Provider>;

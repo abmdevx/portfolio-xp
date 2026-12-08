@@ -162,3 +162,36 @@ export function IconActivity(p: P) {
     </svg>
   );
 }
+
+/** Log Off key (Start menu / login). */
+export function IconKey(p: P) {
+  return (
+    <svg {...base} {...p}>
+      <defs><linearGradient id="ic-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe9a0" /><stop offset="1" stopColor="#f0a82f" /></linearGradient></defs>
+      <rect x="2" y="2" width="28" height="28" rx="5" fill="url(#ic-key)" stroke="#fff" strokeWidth="2" />
+      <circle cx="12" cy="13" r="4.5" fill="none" stroke="#fff" strokeWidth="2.4" />
+      <path d="M15.500 16.500 25 26m-4-4 2.500-2.500" stroke="#fff" strokeWidth="2.400" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** The red power button used for Turn Off. */
+export function IconPower(p: P) {
+  return (
+    <svg {...base} {...p}>
+      <defs><linearGradient id="ic-pow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f58a74" /><stop offset="1" stopColor="#c8321a" /></linearGradient></defs>
+      <rect x="2" y="2" width="28" height="28" rx="5" fill="url(#ic-pow)" stroke="#fff" strokeWidth="2" />
+      <path d="M16 7v9M10.500 10.500a8.500 8.500 0 1 0 11 0" fill="none" stroke="#fff" strokeWidth="2.600" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** A small folder-with-arrow used for "All Programs". */
+export function IconPrograms(p: P) {
+  return (
+    <svg {...base} {...p}>
+      <path d="M4 10h10l3 3h11v14H4z" fill="#e8f0ff" stroke="#6f7b94" />
+      <path d="m12 17 6 4-6 4z" fill="#2f9e44" />
+    </svg>
+  );
+}

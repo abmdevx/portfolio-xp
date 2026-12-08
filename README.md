@@ -1,7 +1,20 @@
-# Abdullah Bin Mughira — Portfolio ("Log On")
+# Abdullah Bin Mughira — Portfolio XP
 
-A scroll-driven Windows XP desktop. Next.js 16 · React 19 · Tailwind v4 · shadcn/ui · Vaul · next-themes.
-The font is the system UI stack (Tahoma / Segoe UI): no web font is downloaded.
+A portfolio that is a Windows XP-style computer. Next.js 16 · React 19 · Tailwind v4 · shadcn/ui · Vaul · next-themes.
+No web font is downloaded (Tahoma / Segoe UI system stack).
+
+## The experience
+1. **Boot** — a black start-up splash with a progress bar (click or press a key to skip).
+2. **Welcome** — your account on the right, *Turn off computer* bottom-left. Click the account: a circle opens
+   from the avatar and widens into the desktop.
+3. **Desktop** — icons (double-click, or Enter, or a tap on touch), a taskbar, a Start menu with All Programs
+   (every project), and real windows: drag by the title bar, resize from any edge or corner, **Minimize**
+   (shrinks to its taskbar button), **Maximize / Restore** (or double-click the title bar), **Close**.
+   Every project folder opens in its own code window.
+4. **Log Off** returns to the welcome screen. **Turn Off Computer** shuts down to a black screen with a
+   power button; pressing it boots again.
+
+On phones every window opens full-screen with just a ✕, and the green hamburger opens a bottom drawer.
 
 ## Run it
 ```bash
@@ -10,43 +23,29 @@ npm run dev            # http://localhost:3000
 npm run build && npm start
 npm run typecheck && npm run lint
 ```
-Optional `.env.local`: `GITHUB_TOKEN=…` (see `.env.example`) lifts GitHub's anonymous rate limit for the
-project metadata merge in `lib/github.ts` (ISR, hourly).
+Optional `.env.local`: `GITHUB_TOKEN=…` (see `.env.example`) raises GitHub's anonymous rate limit for the
+project metadata merge in `lib/github.ts` (hourly ISR). A fine-grained token with *public repos, read-only,
+no permissions* is enough.
 
-## The scroll story (desktop)
-1. **Welcome screen.** Scrolling opens a circle on the avatar, then widens it until the desktop is revealed.
-2. **About** (System Properties) → **Skills** (My Computer) → **Projects** (Explorer + code windows, one
-   folder per scroll beat, then a GitHub activity "Task Manager") → **Experience** (WordPad) →
-   **Contact** (Messenger). Each window restores from the taskbar when it opens and minimises back when it
-   closes. The red ✕ really does "close" it by moving on to the next section.
-3. Click anything to jump: taskbar buttons, desktop icons, Start menu, a project folder, a tab.
-
-## Three display modes (chosen before first paint, kept in sync by the controller)
-| Mode | When | What you get |
-| --- | --- | --- |
-| `pin` | ≥ 62rem wide and ≥ 30rem tall (so ordinary laptop browser windows qualify) | everything pinned to one screen, driven by scroll |
-| `flow` | smaller screens | the avatar intro, then ordinary stacked windows |
-| (none) | no JS, or `prefers-reduced-motion` | a plain, fully readable stacked page |
-
-## Where things live
+## Architecture
 ```
-data/            profile · about · skills · projects · experience · navigation · scenes (the timeline)
-lib/scenes.ts    pure timeline maths (unit-tested): scroll position → every window's state
-lib/scene-store  tiny store for mode / active section / current beat
-lib/scroll-nav   scrollToScene / scrollToStep
-components/os/   scene-controller (the engine), XP window chrome, icons, wallpaper, desktop icons
-components/scenes/  hero · about · skills · projects · experience · contact
-components/layout/  taskbar (Start menu + mobile drawer), theme toggle
-components/neko/    NekoCat, guide, toggle, yarn ball
+lib/os-core.ts       pure state machine: power states + windows (open/close/focus/min/max/move/resize)
+lib/os-geometry.ts   pure maths: where windows open, drag clamping, resize rules
+lib/os-store.ts      tiny external store + hooks around os-core
+lib/os-dom.ts        minimise-to-taskbar animation aim, taskbar click behaviour
+components/os/       boot / login / progress / off screens, desktop, window, icons, apps registry
+components/layout/   taskbar, Start menu, theme toggle
+components/apps/     the contents of each window (About, Skills, Projects, Editor, Experience, Contact, Activity)
+components/neko/     NekoCat, guide, toggle, yarn ball (the cat only roams while the desktop is up)
+data/                profile · about · skills · projects · experience · navigation
 ```
-Edit the scroll lengths in `data/scenes.ts` (in screen heights). Colours are tokens in `app/globals.css`.
+The window manager's logic is pure and unit-tested; the components only render it and forward events.
 
 ## Notes
-- **Theme switch:** circular View Transition from the tray button, both directions (`lib/theme-transition.ts`;
-  the matching CSS is at the bottom of `globals.css`).
-- **Mobile menu:** the green button is the bottom-opening Vaul drawer (`components/ui/drawer.tsx` is unchanged).
-  Its links call `scrollToScene` after a 650 ms settle, because Vaul restores scroll 500 ms after closing.
-- **Icons are original drawings** in the Luna style. No Microsoft artwork is used.
-- **Accessibility:** every window's content stays in the DOM in reading order; the active window is the only
-  one exposed on the pinned desktop and focusing into a hidden one scrolls it into view; skip link; reduced
-  motion; visible focus.
+- **Theme switch:** circular View Transition from the tray button, both directions (`lib/theme-transition.ts`
+  and the rules at the bottom of `globals.css`).
+- **Mobile drawer:** `components/ui/drawer.tsx` is unchanged shadcn; its links wait 650 ms (Vaul restores
+  scroll 500 ms after closing) before opening the app.
+- **Branding:** the boot/login logo, wordmark and all icons are original drawings. The layouts follow the
+  classic XP boot and welcome flow, but no Microsoft logo, wordmark, icon or sound is used.
+- **No page scroll:** the page is a fixed screen. Without JavaScript a plain-HTML version of the content is shown.

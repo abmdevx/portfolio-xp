@@ -1,15 +1,16 @@
 # Design notes
 
-**Concept.** You are logging on to Abdullah's computer. The welcome screen is the first thing you see; the
-avatar is a porthole that opens as you scroll, then widens into the desktop. Everything after that is windows.
+**Idea.** The portfolio is a computer you switch on. Power states (off → boot → welcome → desktop → log off /
+shut down) are a small state machine; the desktop is a real window manager.
 
-**Look.** Windows XP "Luna": blue title bars, beige window faces, a green Start button, a Bliss-style
-wallpaper (SVG, so it becomes a starry night in dark mode). Dark mode is the same OS after dark.
+**Look.** Windows XP "Luna": blue title bars, beige window faces, a green Start button, Bliss-style wallpaper
+(SVG, a starry night in dark mode). Dark mode is the same OS after dark.
 
-**Type.** One clean Segoe-style stack (Tahoma, Segoe UI, Noto Sans). Hierarchy from size, weight and
-tracking. Window chrome uses Trebuchet MS bold, as XP did.
+**Type.** One Segoe-style stack. Window chrome in Trebuchet MS bold, as XP did.
 
-**Motion.** Everything is scroll-driven through CSS custom properties written once per frame by one
-controller; React state only changes on discrete beats (a tab, a folder). No per-frame renders.
+**Interaction principles.** Every button does what its icon says. Minimise animates to its taskbar button.
+A covered window is reachable from the taskbar. Keyboard: Enter on an icon or folder opens it; the account
+tile and the power button take focus automatically; new windows take focus.
 
-**Dropped on purpose:** the handwriting font and the print-shop look of the previous version.
+**Responsive.** Phones: windows are always full-screen and the only control is ✕; icons form a grid; the
+hamburger opens the bottom drawer. Short laptop screens: windows scale down and scroll inside themselves.

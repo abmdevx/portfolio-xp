@@ -1,0 +1,25 @@
+.menu { width: min(26rem, 94vw); overflow: hidden; border: 1px solid #0a3fb8; border-radius: 8px 8px 0 0; background: #fff; box-shadow: 3px -3px 12px rgb(0 0 0 / 0.45); color: #111; }
+.head { display: flex; align-items: center; gap: 0.8rem; padding: 0.55rem 0.8rem; background: linear-gradient(180deg, #4d8ff3, #1f58e8); color: #fff; text-shadow: 1px 1px 2px rgb(0 0 0 / 0.5); }
+.avatar { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 2px solid #fff; border-radius: 4px; background: #fff; color: #1f58e8; font-family: "Trebuchet MS", system-ui, sans-serif; font-size: 1.15rem; font-style: italic; font-weight: 800; text-shadow: none; }
+.body { display: grid; grid-template-columns: 1.4fr 1fr; min-height: 21rem; }
+.left { display: flex; flex-direction: column; min-width: 0; padding: 0.4rem; background: #fff; }
+.right { display: grid; align-content: start; gap: 1px; margin: 0; padding: 0.4rem; list-style: none; background: #d3e5fa; border-left: 1px solid #95bdee; }
+.pinned, .programs { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.programs { max-height: 17.5rem; overflow-y: auto; }
+.pinned button, .programs button, .right a, .back, .all { display: flex; align-items: center; gap: 0.6rem; width: 100%; padding: 0.4rem 0.5rem; border: 0; background: none; color: #0a246a; font-size: 0.875rem; text-align: left; text-decoration: none; outline: none; }
+.pinned svg, .programs svg { width: 2rem; height: 2rem; flex: none; }
+.pinned span { display: grid; line-height: 1.2; }
+.pinned small { color: #5d6b85; font-size: 0.72rem; }
+.right svg { width: 1.4rem; height: 1.4rem; flex: none; }
+.at { display: inline-grid; place-items: center; width: 1.4rem; font-weight: 800; }
+.pinned button:hover, .programs button:hover, .right a:hover, .back:hover, .pinned button:focus-visible, .programs button:focus-visible, .right a:focus-visible, .back:focus-visible { background: #316ac5; color: #fff; }
+.pinned button:hover small, .pinned button:focus-visible small { color: #dbe7ff; }
+.all { justify-content: space-between; margin-top: auto; border-top: 1px solid #d7dcea; padding-block: 0.6rem; }
+.all svg { width: 1.6rem; height: 1.6rem; }
+.all:hover, .all:focus-visible { background: #316ac5; color: #fff; }
+.back { color: #316ac5; font-weight: 700; }
+.back svg { width: 1rem; height: 1rem; }
+.foot { display: flex; justify-content: flex-end; gap: 0.5rem; padding: 0.45rem 0.7rem; background: linear-gradient(180deg, #4d8ff3, #1f58e8); }
+.foot button { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.2rem 0.5rem; border: 0; border-radius: 3px; background: none; color: #fff; font-size: 0.8125rem; outline: none; }
+.foot svg { width: 1.6rem; height: 1.6rem; }
+.foot button:hover, .foot button:focus-visible { background: rgb(255 255 255 / 0.25); }

@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 
-import { Menu } from "lucide-react";
+import { Menu, MonitorUp } from "lucide-react";
 
 import { Clock } from "@/components/os/clock";
-import { GithubIcon, LinkedinIcon } from "@/components/os/brand-icons";
-import { SceneLink } from "@/components/os/scene-link";
-import { IconStart, NavIcon } from "@/components/os/xp-icons";
+import { appMeta } from "@/components/os/apps";
+import { IconStart } from "@/components/os/xp-icons";
 import { NekoToggle } from "@/components/neko/neko-toggle";
 import { Button } from "@/components/ui/button";
 import {
@@ -20,39 +19,54 @@ import {
 } from "@/components/ui/drawer";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Separator } from "@/components/ui/separator";
-import { navItems } from "@/data/navigation";
-import { profile } from "@/data/profile";
-import { scrollToScene } from "@/lib/scroll-nav";
-import { useActiveScene } from "@/lib/scene-store";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { navItems, type SectionId } from "@/data/navigation";
+import type { AppId, Win } from "@/lib/os-core";
+import { showDesktopAnimated, taskbarClick } from "@/lib/os-dom";
+import { os, useFocusId, useWins } from "@/lib/os-store";
 import { cn } from "@/lib/utils";
 
 import styles from "./taskbar.module.css";
+import { StartMenu } from "./start-menu";
 import { ThemeToggle } from "./theme-toggle";
 
 /**
  * Vaul locks body scroll while the drawer is open and restores the saved scroll position 500 ms
- * after it closes. A scroll started any earlier is undone by that restore, so we wait it out.
+ * after it closes. Anything started earlier can be undone by that restore, so we wait it out.
  */
 const DRAWER_SETTLE_MS = 650;
 
+/** The drawer's section list, mapped onto apps. Home means "show the desktop". */
+const SECTION_APP: Record<SectionId, AppId | null> = {
+  home: null,
+  about: "about",
+  skills: "skills",
+  projects: "projects",
+  experience: "experience",
+  contact: "contact",
+};
+
 export function Taskbar() {
-  const active = useActiveScene();
+  const wins = useWins();
+  const focusId = useFocusId();
   const [open, setOpen] = useState(false); // mobile drawer
   const [startOpen, setStartOpen] = useState(false); // desktop Start menu
-  const current = navItems.find((item) => item.id === active);
+  const focused = wins.find((w) => w.id === focusId);
 
-  // Vaul locks body scroll while open, which swallows a scroll. So close first, then scroll once
-  // the drawer has let go. (scrollToScene also covers the pinned desktop, where #hash jumps cannot work.)
-  const goTo = (id: (typeof navItems)[number]["id"]) => (e: React.MouseEvent) => {
+  const goTo = (id: SectionId) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
-    window.setTimeout(() => scrollToScene(id), DRAWER_SETTLE_MS);
+    window.setTimeout(() => {
+      const app = SECTION_APP[id];
+      if (app) os.open(app);
+      else showDesktopAnimated();
+    }, DRAWER_SETTLE_MS);
   };
 
   return (
     <header className={styles.taskbar}>
       <nav aria-label="Primary" className={styles.nav}>
-        {/* desktop: the Start button and its menu */}
+        {/* desktop: Start button + menu */}
         <Popover open={startOpen} onOpenChange={setStartOpen}>
           <PopoverTrigger asChild>
             <button type="button" className={cn(styles.start, "hidden md:flex")} aria-label="Start menu">
@@ -61,117 +75,84 @@ export function Taskbar() {
             </button>
           </PopoverTrigger>
           <PopoverContent side="top" align="start" className={styles.menuWrap}>
-            <div className={styles.menu}>
-              <div className={styles.menuHead}>
-                <span className={styles.menuAvatar} aria-hidden="true">
-                  ab
-                </span>
-                <b>{profile.name}</b>
-              </div>
-              <div className={styles.menuBody}>
-                <ul className={styles.menuLeft}>
-                  {navItems.map((item) => (
-                    <li key={item.id}>
-                      <SceneLink to={item.id} onClick={() => setStartOpen(false)}>
-                        <NavIcon name={item.icon} />
-                        <span>{item.label}</span>
-                      </SceneLink>
-                    </li>
-                  ))}
-                </ul>
-                <ul className={styles.menuRight}>
-                  <li>
-                    <a href={profile.socials.github} target="_blank" rel="noreferrer noopener">
-                      <GithubIcon /> GitHub<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href={profile.socials.linkedin} target="_blank" rel="noreferrer noopener">
-                      <LinkedinIcon /> LinkedIn<span className="sr-only"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                  <li>
-                    <a href={profile.socials.email}>
-                      <span className={styles.at} aria-hidden="true">
-                        @
-                      </span>{" "}
-                      Email
-                    </a>
-                  </li>
-                </ul>
-              </div>
-              <div className={styles.menuFoot}>
-                <SceneLink to="home" onClick={() => setStartOpen(false)}>
-                  Log Off
-                </SceneLink>
-              </div>
-            </div>
+            <StartMenu onDone={() => setStartOpen(false)} />
           </PopoverContent>
         </Popover>
 
-        {/* desktop: one taskbar button per window */}
-        <ul className={cn(styles.tasks, "hidden md:flex")}>
-          {navItems.map((item) => {
-            const isActive = active === item.id;
+        {/* desktop: one button per open window */}
+        <ul className={cn(styles.tasks, "hidden md:flex")} aria-label="Open windows">
+          {wins.map((w: Win) => {
+            const meta = appMeta(w);
+            const on = focusId === w.id && !w.min;
             return (
-              <li key={item.id}>
-                <SceneLink
-                  to={item.id}
-                  className={cn(styles.task, isActive && styles.taskOn)}
-                  aria-current={isActive ? "true" : undefined}
-                  data-neko-spot={item.id}
+              <li key={w.id}>
+                <button
+                  type="button"
+                  className={cn(styles.task, on && styles.taskOn)}
+                  data-task={w.id}
+                  data-neko-spot={w.id}
+                  aria-pressed={on}
+                  title={meta.title}
+                  onClick={() => taskbarClick(w.id)}
                 >
-                  <NavIcon name={item.icon} />
-                  <span>{item.label}</span>
-                </SceneLink>
+                  {meta.icon}
+                  <span>{meta.title}</span>
+                </button>
               </li>
             );
           })}
         </ul>
 
-        {/* mobile: show where you are */}
-        <span className={cn(styles.where, "md:hidden")}>{current?.label}</span>
+        {/* mobile: show what is open */}
+        <span className={cn(styles.where, "md:hidden")}>{focused ? appMeta(focused).title : "Desktop"}</span>
 
         {/* system tray */}
         <div className={styles.tray}>
           <NekoToggle />
           <Separator orientation="vertical" className="h-4 bg-white/40" />
           <ThemeToggle />
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button variant="ghost" size="icon-sm" className={cn(styles.showDesktop, "hidden md:inline-flex")} aria-label="Show desktop" onClick={showDesktopAnimated}>
+                <MonitorUp aria-hidden />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent side="top">Show desktop</TooltipContent>
+          </Tooltip>
           <Clock className={styles.clock} />
         </div>
 
         {/* mobile menu: a bottom-opening drawer */}
         <Drawer open={open} onOpenChange={setOpen}>
           <DrawerTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className={cn(styles.burger, "rounded-full md:hidden")}
-              aria-label="Open menu"
-            >
+            <Button variant="ghost" size="icon" className={cn(styles.burger, "rounded-full md:hidden")} aria-label="Open menu">
               <Menu />
             </Button>
           </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Navigate</DrawerTitle>
-              <DrawerDescription className="sr-only">Jump to a section of the page</DrawerDescription>
+              <DrawerDescription className="sr-only">Open a program</DrawerDescription>
             </DrawerHeader>
             <ul className="grid gap-1 px-4 pb-8">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <Button
-                    asChild
-                    variant="ghost"
-                    size="lg"
-                    className={cn("w-full justify-start text-base", active === item.id && "bg-accent")}
-                  >
-                    <a href={`#${item.id}`} onClick={goTo(item.id)}>
-                      {item.label}
-                    </a>
-                  </Button>
-                </li>
-              ))}
+              {navItems.map((item) => {
+                const app = SECTION_APP[item.id];
+                const isActive = app ? focused?.app === app : !focused;
+                return (
+                  <li key={item.id}>
+                    <Button
+                      asChild
+                      variant="ghost"
+                      size="lg"
+                      className={cn("w-full justify-start text-base", isActive && "bg-accent")}
+                    >
+                      <a href={`#${item.id}`} onClick={goTo(item.id)}>
+                        {item.id === "home" ? "Desktop" : item.label}
+                      </a>
+                    </Button>
+                  </li>
+                );
+              })}
             </ul>
           </DrawerContent>
         </Drawer>

@@ -1,0 +1,98 @@
+.win {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 3px 3px;
+  border-radius: 8px 8px 3px 3px;
+  background: var(--win-frame);
+  box-shadow: 0 0 0 1px rgb(0 0 24 / 0.6), 3px 6px 16px rgb(0 0 0 / 0.45);
+  outline: none;
+  pointer-events: auto;
+  animation: open 0.16s ease-out;
+  transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+@keyframes open { from { opacity: 0; transform: scale(0.94); } }
+.win[data-active="false"] { background: color-mix(in oklab, var(--win-frame) 55%, #7e8aa8); box-shadow: 0 0 0 1px rgb(0 0 24 / 0.4), 2px 4px 10px rgb(0 0 0 / 0.3); }
+.win[data-active="false"] .bar { background: var(--win-title-off); }
+
+.win[data-max="true"] { inset: 0; width: auto; height: auto; border-radius: 0; box-shadow: none; }
+.win[data-max="true"] .bar { border-radius: 0; }
+
+/* minimised: shrink towards the taskbar button (--mx/--my are set by lib/os-dom.ts) */
+.win[data-min="true"] {
+  transform: translate(var(--mx, 0px), var(--my, 0px)) scale(0.08);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.2s ease-in, visibility 0s 0.24s;
+  animation: none;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.95rem;
+  margin-inline: -3px;
+  padding: 0 0.3rem 0 0.45rem;
+  border-radius: 8px 8px 0 0;
+  background: var(--win-title);
+  color: #fff;
+  font-family: "Trebuchet MS", "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #0f1089;
+  touch-action: none;
+  user-select: none;
+}
+.win[data-max="false"] .bar { cursor: default; }
+.icon { display: inline-flex; flex: none; width: 1.1rem; height: 1.1rem; }
+.icon > svg { width: 100%; height: 100%; }
+.title { flex: 1; min-width: 0; margin: 0; overflow: hidden; font: inherit; text-overflow: ellipsis; white-space: nowrap; }
+.ctl { display: inline-flex; flex: none; gap: 2px; }
+.btn {
+  display: grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 3px;
+  background: radial-gradient(circle at 30% 25%, #6fa5ff, #1f58e8 70%);
+  color: #fff;
+  text-shadow: none;
+  cursor: pointer;
+}
+.btn svg { width: 0.7rem; height: 0.7rem; }
+.btn:hover { filter: brightness(1.18); }
+.btn:active { filter: brightness(0.85); }
+.btn:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.close { background: radial-gradient(circle at 30% 25%, #f0a68e, #c8321a 70%); }
+
+.body { flex: 1; min-height: 0; overflow: auto; background: var(--win-face); color: var(--win-text); }
+.win[data-app="project"] .body { background: #1e1e1e; color: #d4d4d4; }
+.status { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding: 0.22rem 0.6rem; border-top: 1px solid var(--win-line); background: var(--win-status); color: var(--win-text); font-size: 0.75rem; }
+
+/* resize handles: thin strips on every edge and a small square on every corner */
+.rh { position: absolute; z-index: 2; touch-action: none; }
+.rh[data-dir="n"], .rh[data-dir="s"] { left: 8px; right: 8px; height: 6px; }
+.rh[data-dir="e"], .rh[data-dir="w"] { top: 8px; bottom: 8px; width: 6px; }
+.rh[data-dir="n"] { top: -3px; cursor: ns-resize; }
+.rh[data-dir="s"] { bottom: -3px; cursor: ns-resize; }
+.rh[data-dir="e"] { right: -3px; cursor: ew-resize; }
+.rh[data-dir="w"] { left: -3px; cursor: ew-resize; }
+.rh[data-dir="ne"], .rh[data-dir="nw"], .rh[data-dir="se"], .rh[data-dir="sw"] { width: 12px; height: 12px; }
+.rh[data-dir="ne"] { top: -3px; right: -3px; cursor: nesw-resize; }
+.rh[data-dir="nw"] { top: -3px; left: -3px; cursor: nwse-resize; }
+.rh[data-dir="se"] { bottom: -3px; right: -3px; cursor: nwse-resize; }
+.rh[data-dir="sw"] { bottom: -3px; left: -3px; cursor: nesw-resize; }
+
+@media (max-width: 47.99rem) {
+  .bar { height: 2.3rem; font-size: 0.9375rem; }
+  .icon { width: 1.3rem; height: 1.3rem; }
+  .btn { width: 1.6rem; height: 1.6rem; }
+  .status { font-size: 0.8125rem; }
+}
+@media (prefers-reduced-motion: reduce) { .win, .win[data-min="true"] { animation: none; transition: none; } }

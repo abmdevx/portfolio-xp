@@ -1,0 +1,16 @@
+.off { position: fixed; inset: 0; z-index: 500; display: grid; place-content: center; justify-items: center; gap: 1rem; background: #000; }
+.power {
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border: 2px solid #3a3a3a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2a2a2a, #0b0b0b);
+  color: #8a8a8a;
+  outline: none;
+  transition: color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.power svg { width: 2.2rem; height: 2.2rem; }
+.power:hover, .power:focus-visible { color: #6fd36f; border-color: #3c8f3c; box-shadow: 0 0 32px rgb(80 200 80 / 0.45); }
+.off p { margin: 0; color: #5a5a5a; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; }

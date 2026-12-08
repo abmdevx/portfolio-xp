@@ -73,12 +73,6 @@
   --tone-green: #2f9e44;
   --tone-purple: #7b4fd6;
 
-  /* hero porthole geometry (shared by plate, mask and ring) */
-  --plate: min(28vmin, 40vw);
-  --ax: 70vw;
-  --ay: 46dvh;
-  --i1: 0;
-  --i2: 0;
 }
 
 .dark {
@@ -203,20 +197,21 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
+  body {
+    height: 100%;
+    overflow: hidden; /* it is a computer: the page itself never scrolls */
+    background: #000;
+  }
   html {
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    background: var(--sky-top);
-  }
-  html:not(.pin) {
-    scroll-behavior: smooth;
   }
   body {
-    @apply bg-transparent font-sans text-foreground antialiased;
+    @apply font-sans text-foreground antialiased;
     font-size: 0.9375rem;
     line-height: 1.5;
-    min-height: 100dvh;
-    overflow-x: clip;
+    overscroll-behavior: none;
   }
   ::selection {
     background: #316ac5;
@@ -225,15 +220,6 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
-  }
-}
-
-/* the porthole sits lower and centred on phones */
-@media (max-width: 47.99rem) {
-  :root {
-    --ax: 50vw;
-    --ay: 26dvh;
-    --plate: min(24vmin, 32vw);
   }
 }
 
@@ -286,20 +272,6 @@
 }
 
 /* ==========================================================================
-   DISPLAY MODES (classes set on <html> by the inline script + controller)
-     (none)  no JS or reduced motion → a normal, stacked page
-     .flow   small screens → intro animation, then stacked windows reveal as you scroll
-     .pin    desktops → everything pinned to one screen and driven by scroll
-   ========================================================================== */
-.flow .reveal:not([data-in]) {
-  opacity: 0;
-  transform: translateY(22px) scale(0.97);
-}
-.flow .reveal {
-  transition: opacity 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* ==========================================================================
    VIEW TRANSITION — the circular theme reveal (see lib/theme-transition.ts).
    The default cross-fade is switched off so it cannot fight the clip-path animation;
    the NEW snapshot sits above the OLD one, so the incoming theme spreads in both directions.
@@ -317,13 +289,12 @@
 }
 
 /* Floating layers (the GitHub graph's hover tooltip) are rendered into a portal on <body>.
-   The pinned desktop (<main>, z-index 2) and the taskbar (100) would otherwise paint over them,
+   The desktop windows (z-index up to 5) and the taskbar (100) would otherwise paint over them,
    hiding the tooltip behind the window. Lift them above both, but still below the cat. */
 [data-floating-ui-portal] {
   position: relative;
   z-index: 2000;
 }
-
 [role="tooltip"] {
   z-index: 2000;
 }

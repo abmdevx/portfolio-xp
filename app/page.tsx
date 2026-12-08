@@ -1,48 +1,40 @@
-import { DesktopIcons } from "@/components/os/desktop-icons";
-import { SceneController } from "@/components/os/scene-controller";
-import { Wallpaper } from "@/components/os/wallpaper";
-import { Taskbar } from "@/components/layout/taskbar";
+import { OsShell } from "@/components/os/os-shell";
 import { NekoGuide } from "@/components/neko/neko-guide";
-import { About } from "@/components/scenes/about";
-import { Contact } from "@/components/scenes/contact";
-import { Experience } from "@/components/scenes/experience";
-import { Hero } from "@/components/scenes/hero";
-import { Projects } from "@/components/scenes/projects";
-import { Skills } from "@/components/scenes/skills";
-import { scenes, CLOSE_VH } from "@/data/scenes";
+import { profile } from "@/data/profile";
+import { projects as staticProjects } from "@/data/projects";
 import { getProjects } from "@/lib/github";
-
-import styles from "./page.module.css";
 
 // Re-pull live GitHub metadata (last push, stars, live demo) at most once an hour.
 export const revalidate = 3600;
-
-// Scroll length of the pinned desktop, in screen heights (percent): every hold + the closing
-// tails + one extra screen. Mirrors lib/scenes.ts so the page has the right height before JS runs.
-const PIN_VH = Math.round((scenes.reduce((n, s) => n + s.hold, 0) + CLOSE_VH * (scenes.length - 1) + 1) * 100);
-const FLOW_VH = Math.round((scenes[0].hold + 1) * 100);
 
 export default async function Page() {
   const { projects } = await getProjects();
 
   return (
-    <div style={{ "--track-pin": PIN_VH, "--track-flow": FLOW_VH } as React.CSSProperties}>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <Wallpaper />
-      <DesktopIcons />
-      <SceneController />
+    <>
       <NekoGuide />
-      <main id="main" tabIndex={-1} className={styles.main}>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects projects={projects} />
-        <Experience />
-        <Contact />
-      </main>
-      <Taskbar />
-    </div>
+      <OsShell projects={projects} />
+      {/* Without JavaScript the computer cannot start, so this is the whole portfolio in plain HTML. */}
+      <noscript>
+        <main style={{ maxWidth: "46rem", margin: "0 auto", padding: "2rem 1.25rem", color: "#fff", background: "#0a1a4a", minHeight: "100dvh", position: "relative", zIndex: 900 }}>
+          <h1>{profile.name}</h1>
+          <p>{profile.tagline}</p>
+          <p>{profile.bio}</p>
+          <p>
+            <a style={{ color: "#9cc2ff" }} href={profile.socials.github}>GitHub</a> ·{" "}
+            <a style={{ color: "#9cc2ff" }} href={profile.socials.linkedin}>LinkedIn</a> ·{" "}
+            <a style={{ color: "#9cc2ff" }} href={profile.socials.email}>{profile.email}</a>
+          </p>
+          <h2>Projects</h2>
+          <ul>
+            {staticProjects.map((p) => (
+              <li key={p.repo}>
+                <a style={{ color: "#9cc2ff" }} href={p.github}>{p.name}</a>: {p.summary}
+              </li>
+            ))}
+          </ul>
+        </main>
+      </noscript>
+    </>
   );
 }

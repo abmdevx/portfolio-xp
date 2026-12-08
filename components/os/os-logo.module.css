@@ -1,0 +1,9 @@
+.logo { display: grid; justify-items: center; gap: 0.2rem; color: #fff; text-align: center; }
+.orb { width: 6.5rem; height: 6.5rem; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.45)); }
+.word { display: flex; align-items: baseline; gap: 0.15rem; margin: 0.3rem 0 0; font-family: "Trebuchet MS", "Segoe UI", Tahoma, system-ui, sans-serif; font-size: 3.2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.word b { color: #f26b21; font-size: 1.7rem; font-style: italic; letter-spacing: 0; }
+.edition { margin: 0; font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.8; }
+.sm .orb { width: 3.4rem; height: 3.4rem; }
+.sm .word { font-size: 1.9rem; }
+.sm .word b { font-size: 1rem; }
+.sm .edition { font-size: 0.65rem; }

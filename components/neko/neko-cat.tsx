@@ -12,7 +12,8 @@ const SCRIPT_ID = "oneko-script";
  * Renders nothing itself.
  */
 export function NekoCat() {
-  const { awake, available } = useNeko();
+  const { awake, available, onDesktop } = useNeko();
+  const visible = awake && onDesktop;
 
   // load once
   React.useEffect(() => {
@@ -31,8 +32,8 @@ export function NekoCat() {
     const apply = () => {
       const cat = document.getElementById("oneko");
       const hint = document.getElementById("oneko-hint");
-      if (cat) cat.style.display = awake ? "block" : "none";
-      if (!awake && hint) hint.style.display = "none";
+      if (cat) cat.style.display = visible ? "block" : "none";
+      if (!visible && hint) hint.style.display = "none";
       return Boolean(cat);
     };
     if (apply()) return;
@@ -41,7 +42,7 @@ export function NekoCat() {
       if (apply()) window.clearInterval(id);
     }, 200);
     return () => window.clearInterval(id);
-  }, [awake, available]);
+  }, [visible, available]);
 
   return null;
 }
