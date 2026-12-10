@@ -177,19 +177,19 @@ export const projects: Project[] = [
     updated: "2026-10-22",
   },
   {
-    repo: "writeo-react-native-internship",
-    name: "Mini Meal Tracker",
+    repo: "bitetrack",
+    name: "BiteTrack",
     kind: "Mobile · React Native",
     summary:
-      "A React Native app built over the five days of my WriteO internship onboarding: it grows from a welcome screen into a multi-screen meal tracker with add, list, detail and delete flows.",
+      "A calm, polished meal diary for your phone. Log breakfast, lunch, dinner and snacks with photos and notes, see your day at a glance on a dashboard, and keep a tracking streak going.",
     highlights: [
-      "Expo Router file-based navigation with dynamic routes",
-      "Reusable components, lists and state with React hooks",
-      "Written in TypeScript on Expo",
+      "Home dashboard, searchable day-grouped diary and profile stats, with Expo Router tabs and dynamic routes",
+      "Add and edit meals with camera or library photos, date and time pickers, and notes",
+      "Custom cream and sage design system with loading skeletons, empty states, toasts and confirmation dialogs",
     ],
-    tech: ["React Native", "Expo", "Expo Router", "TypeScript"],
+    tech: ["React Native", "Expo", "Expo Router", "TypeScript", "React Context", "Supabase"],
     language: "TypeScript",
-    github: gh("writeo-react-native-internship"),
+    github: gh("bitetrack"),
     updated: "2026-09-05",
   },
   {
